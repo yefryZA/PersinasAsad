@@ -1,0 +1,25 @@
+{
+  "name": "Input Kegiatan PERSINAS ASAD",
+  "short_name": "Input ASAD",
+  "description": "Aplikasi input laporan bulanan kegiatan PERSINAS ASAD Kota Cilegon",
+  "start_url": "./input.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#063017",
+  "theme_color": "#0B4D26",
+  "icons": [
+    {
+      "src": "./logo_asad.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./logo_asad.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
