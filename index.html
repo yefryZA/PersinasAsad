@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Input Kegiatan PERSINAS ASAD</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0B4D26">
+    <link rel="apple-touch-icon" href="./logo_asad.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Input ASAD">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
@@ -271,6 +277,16 @@
             <div id="kelompokGrid" class="grid grid-cols-1 gap-2.5"></div>
         </div>
     </div>
+
+   <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA Service Worker aktif'))
+                    .catch((err) => console.log('SW gagal:', err));
+            });
+        }
+    </script> 
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
