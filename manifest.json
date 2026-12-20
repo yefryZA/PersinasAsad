@@ -1,8 +1,8 @@
 {
   "name": "Input Kegiatan PERSINAS ASAD",
-  "short_name": "Input ASAD",
+  "short_name": "A S A D",
   "description": "Aplikasi input laporan bulanan kegiatan PERSINAS ASAD Kota Cilegon",
-  "start_url": "./input.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
