@@ -1,6 +1,6 @@
-const CACHE_NAME = 'persinas-asad-input-v1';
+const CACHE_NAME = 'persinas-asad-input-v2';
 const ASSETS = [
-  './input.html',
+  './index.html',
   './manifest.json',
   './logo_asad.png'
 ];
