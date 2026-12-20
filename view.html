@@ -98,7 +98,6 @@
             box-shadow: 0 0 16px rgba(250, 204, 21, 0.85);
             transform: translateY(-1px);
         }
-        /* Badge kecil system By_Yefry.ZA */
         .creator-badge {
             border: 1.5px solid #FACC15;
             box-shadow: 0 0 8px rgba(250, 204, 21, 0.65);
@@ -107,7 +106,6 @@
             font-size: 10px;
             letter-spacing: 0.4px;
         }
-        /* Welcome Screen */
         #welcomeScreen {
             background: radial-gradient(circle at center, #137A3E 0%, #0B4D26 45%, #041f0f 100%);
             transition: opacity 0.6s ease, visibility 0.6s ease;
@@ -126,29 +124,23 @@
 </head>
 <body class="overflow-hidden" id="mainBody">
 
-    <!-- ========================================== -->
-    <!-- WELCOME SCREEN (KLIK LOGO -> FULLSCREEN)   -->
-    <!-- ========================================== -->
+    <!-- WELCOME SCREEN -->
     <div id="welcomeScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 text-center text-white select-none">
         <div class="space-y-6 flex flex-col items-center">
             <p class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-[0.25em] text-yellow-300 drop-shadow">
                 SELAMAT DATANG
             </p>
-
-            <!-- KLIK LOGO UNTUK MASUK & FULLSCREEN -->
             <button onclick="enterDashboard()" class="focus:outline-none group" title="Klik logo untuk masuk layar penuh">
                 <img src="logo_asad.png" alt="Logo PERSINAS ASAD"
                      class="logo-welcome w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 object-contain cursor-pointer">
             </button>
-
             <div>
                 <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-wider text-white drop-shadow-md">
                     PERSINAS ASAD KOTA CILEGON
                 </h1>
                 <div class="w-40 h-1 bg-yellow-400 mx-auto mt-3 rounded-full shadow-[0_0_12px_rgba(250,204,21,0.9)]"></div>
             </div>
-
-        </div>
+            </div>
     </div>
 
     <!-- HEADER -->
@@ -175,13 +167,9 @@
                         class="hidden px-3 py-2 rounded-lg text-xs font-bold bg-red-600 text-white border-2 border-white shadow">
                     Keluar
                 </button>
-
-                <!-- BADGE KECIL DI SAMPING KIRI TANGGAL -->
                 <div class="creator-badge hidden sm:flex items-center px-2.5 py-1 rounded-md font-semibold whitespace-nowrap">
                     system By_Yefry.ZA
                 </div>
-
-                <!-- JAM & TANGGAL -->
                 <div class="bg-white/10 border-2 border-white rounded-xl px-4 py-1 text-center backdrop-blur-sm min-w-[180px]">
                     <div id="liveClock" class="text-lg md:text-xl font-mono font-bold tracking-widest leading-tight">00:00:00</div>
                     <div id="liveDate" class="text-[10px] md:text-[11px] text-green-100 font-medium">Memuat tanggal...</div>
@@ -202,14 +190,11 @@
                         0 / 0
                     </span>
                 </div>
-
                 <img id="slideImage" src="" alt="Slide Kegiatan"
                      class="w-full h-full object-contain slide-fade opacity-0 p-1">
-
                 <div id="slideEmpty" class="text-green-100 text-center p-6">
                     <p class="text-lg font-bold">Memuat foto kegiatan resmi...</p>
                 </div>
-
                 <button onclick="prevSlide()" id="btnPrev"
                         class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-[#0B4D26] text-white w-11 h-11 rounded-full border border-white flex items-center justify-center text-2xl font-bold transition z-20">
                     ‹
@@ -218,18 +203,15 @@
                         class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-[#0B4D26] text-white w-11 h-11 rounded-full border border-white flex items-center justify-center text-2xl font-bold transition z-20">
                     ›
                 </button>
-
                 <div id="slideCaptionBox" class="hidden absolute bottom-1.5 inset-x-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 pt-12 text-white z-10">
                     <div id="slideDate" class="text-xs font-bold text-green-300 mb-0.5">📅 -</div>
                     <p id="slideCaption" class="text-sm md:text-base font-semibold leading-snug line-clamp-2"></p>
                 </div>
-
                 <div class="absolute bottom-0 inset-x-0 h-1.5 bg-gray-800 z-20">
                     <div id="slideProgress" class="h-full bg-green-400 w-0"></div>
                 </div>
             </div>
         </div>
-
         <div class="lg:col-span-3 h-full flex flex-col gap-4 justify-start">
             <button onclick="showPage('warta')" class="menu-btn rounded-2xl p-6 text-left flex flex-col justify-between h-40">
                 <div class="text-3xl">📰</div>
@@ -238,7 +220,6 @@
                     <p class="text-xs text-green-100 mt-1">Lihat semua dokumentasi &amp; berita resmi</p>
                 </div>
             </button>
-
             <button onclick="showPage('struktur')" class="menu-btn rounded-2xl p-6 text-left flex flex-col justify-between h-40">
                 <div class="text-3xl">🏛️</div>
                 <div>
@@ -246,7 +227,6 @@
                     <p class="text-xs text-green-100 mt-1">Lihat diagram susunan pengurus</p>
                 </div>
             </button>
-
             <div class="flex-1 rounded-2xl border-2 border-dashed border-[#0B4D26]/30 bg-white/50 flex items-center justify-center p-4 text-center">
                 <p class="text-xs text-gray-400 font-semibold">
                     Slot Menu Tambahan<br>(Bisa disesuaikan nanti)
@@ -327,26 +307,20 @@
         </div>
     </section>
 
-    <!-- HALAMAN 4: INTERNAL -->
+    <!-- HALAMAN 4: INTERNAL (2 TAB TERPISAH: RUTIN KELOMPOK & GABUNGAN) -->
     <section id="pageInternal" class="hidden max-w-7xl mx-auto p-4 pb-16">
         <div class="asad-card rounded-2xl p-5 mb-6 bg-white">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                 <div>
                     <h2 class="text-xl font-bold text-[#0B4D26]">📊 Rekap Kegiatan &amp; Absensi Internal</h2>
-                    <p class="text-sm text-gray-600">Laporan bulanan: Kegiatan Kelompok &amp; Kegiatan Gabungan</p>
+                    <p class="text-sm text-gray-600">Absensi Latihan Rutin Kelompok dan Latihan Gabungan terpisah rapi</p>
                 </div>
                 <div class="flex flex-wrap gap-2 items-center">
-                    <select id="filterBulan" onchange="renderInternal()"
+                    <select id="filterBulan" onchange="refreshInternalView()"
                             class="border-2 border-[#0B4D26] rounded-lg px-3 py-2 text-xs font-bold text-[#0B4D26] bg-green-50">
                         <option value="ALL">Semua Bulan</option>
                     </select>
-                    <select id="filterJenis" onchange="renderInternal()"
-                            class="border-2 border-[#0B4D26] rounded-lg px-3 py-2 text-xs font-bold text-[#0B4D26]">
-                        <option value="ALL">Semua Jenis Kegiatan</option>
-                        <option value="Kelompok">🟢 Kegiatan Kelompok</option>
-                        <option value="Gabungan">🟡 Kegiatan Gabungan</option>
-                    </select>
-                    <select id="filterDesa" onchange="renderInternal()"
+                    <select id="filterDesa" onchange="renderInternalKelompok()"
                             class="border-2 border-[#0B4D26] rounded-lg px-3 py-2 text-xs font-bold text-[#0B4D26]">
                         <option value="ALL">Semua Desa (6 Desa)</option>
                         <option value="Desa Merak">1. Desa Merak</option>
@@ -366,6 +340,19 @@
                 </div>
             </div>
 
+            <!-- 2 TAB TERPISAH -->
+            <div class="grid grid-cols-2 gap-3 mt-5">
+                <button id="tabInternalKelompok" onclick="switchInternalTab('kelompok')"
+                        class="py-3 rounded-xl font-extrabold text-sm border-2 border-[#0B4D26] bg-[#0B4D26] text-white shadow transition">
+                    🟢 Latihan Rutin Kelompok
+                </button>
+                <button id="tabInternalGabungan" onclick="switchInternalTab('gabungan')"
+                        class="py-3 rounded-xl font-extrabold text-sm border-2 border-gray-300 bg-gray-100 text-gray-600 transition">
+                    🟡 Latihan Gabungan
+                </button>
+            </div>
+
+            <!-- STATISTIK TOTAL (OTOMATIS MENGIKUTI TAB AKTIF) -->
             <div class="grid grid-cols-3 gap-4 mt-4 text-center">
                 <div class="bg-[#0B4D26] text-white p-3 rounded-xl border-2 border-white shadow">
                     <div class="text-xs text-green-200">Total Laki-laki</div>
@@ -382,8 +369,14 @@
             </div>
         </div>
 
-        <div id="internalContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="col-span-full text-center py-10 text-gray-500">Memuat data internal...</div>
+        <!-- KONTEN TAB 1: LATIHAN RUTIN KELOMPOK -->
+        <div id="internalKelompokContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="col-span-full text-center py-10 text-gray-500">Memuat data latihan rutin kelompok...</div>
+        </div>
+
+        <!-- KONTEN TAB 2: LATIHAN GABUNGAN -->
+        <div id="internalGabunganContainer" class="hidden space-y-6">
+            <div class="text-center py-10 text-gray-500">Memuat data latihan gabungan...</div>
         </div>
     </section>
 
@@ -398,9 +391,8 @@
                 <button onclick="closeStatModal()" class="text-white hover:text-yellow-300 font-bold text-xl px-2">✕</button>
             </div>
             <div class="flex gap-2 mb-3">
-                <button onclick="setStatJenis('ALL')" id="statBtnJenisALL" class="px-3 py-1 rounded-lg text-xs font-bold bg-yellow-400 text-[#063017]">Semua</button>
-                <button onclick="setStatJenis('Kelompok')" id="statBtnJenisKelompok" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40">🟢 Kelompok</button>
-                <button onclick="setStatJenis('Gabungan')" id="statBtnJenisGabungan" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40">🟡 Gabungan</button>
+                <button onclick="setStatSource('kelompok')" id="statBtnSrcKelompok" class="px-3 py-1 rounded-lg text-xs font-bold bg-yellow-400 text-[#063017]">🟢 Rutin Kelompok</button>
+                <button onclick="setStatSource('gabungan')" id="statBtnSrcGabungan" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40">🟡 Latihan Gabungan</button>
             </div>
             <div class="mb-3">
                 <div class="text-xs font-bold text-yellow-200 uppercase tracking-wider mb-1.5">🏆 Top 3 Kelompok Teraktif</div>
@@ -506,25 +498,19 @@
         let currentSlide = 0;
         let slideTimer = null;
         let internalDataList = [];
+        let gabunganDataList = [];
+        let activeInternalTab = 'kelompok';
         let activeStatDesa = 'ALL';
-        let activeStatJenis = 'ALL';
+        let activeStatSource = 'kelompok';
         let pendingDelete = null;
 
-        // FUNGSI WELCOME SCREEN -> FULLSCREEN
+        // WELCOME SCREEN -> FULLSCREEN
         window.enterDashboard = async () => {
             const elem = document.documentElement;
             try {
-                if (elem.requestFullscreen) {
-                    await elem.requestFullscreen();
-                } else if (elem.webkitRequestFullscreen) {
-                    await elem.webkitRequestFullscreen();
-                } else if (elem.msRequestFullscreen) {
-                    await elem.msRequestFullscreen();
-                }
-            } catch (e) {
-                // Abaikan jika browser memblokir fullscreen
-            }
-
+                if (elem.requestFullscreen) await elem.requestFullscreen();
+                else if (elem.webkitRequestFullscreen) await elem.webkitRequestFullscreen();
+            } catch (e) {}
             const ws = document.getElementById('welcomeScreen');
             ws.style.opacity = '0';
             ws.style.visibility = 'hidden';
@@ -549,7 +535,7 @@
             if (page === 'home') window.scrollTo(0, 0);
         };
 
-        // FUNGSI MODAL HAPUS
+        // MODAL HAPUS
         window.openDeleteModal = (path, id) => {
             pendingDelete = { path, id };
             document.getElementById('deletePassword').value = '';
@@ -557,28 +543,23 @@
             document.getElementById('deleteModal').classList.remove('hidden');
             document.getElementById('deletePassword').focus();
         };
-
         window.closeDeleteModal = () => {
             pendingDelete = null;
             document.getElementById('deleteModal').classList.add('hidden');
         };
-
         document.getElementById('deleteForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const pass = document.getElementById('deletePassword').value;
             const errEl = document.getElementById('deleteError');
             const btn = document.getElementById('btnConfirmDelete');
-
             if (pass !== DELETE_PASSWORD) {
                 errEl.textContent = "❌ Password salah! Data tidak dihapus.";
                 errEl.classList.remove('hidden');
                 return;
             }
-
             if (!pendingDelete) return;
             btn.disabled = true;
             btn.textContent = "Menghapus...";
-
             try {
                 await remove(ref(db, `${pendingDelete.path}/${pendingDelete.id}`));
                 window.closeDeleteModal();
@@ -591,18 +572,14 @@
             }
         });
 
+        // SLIDESHOW WARTA RESMI
         function showSlide(index) {
             if (wartaItems.length === 0) return;
             currentSlide = (index + wartaItems.length) % wartaItems.length;
             const item = wartaItems[currentSlide];
-
             const imgEl = document.getElementById('slideImage');
             imgEl.style.opacity = '0';
-            setTimeout(() => {
-                imgEl.src = item.fotoUrl;
-                imgEl.style.opacity = '1';
-            }, 150);
-
+            setTimeout(() => { imgEl.src = item.fotoUrl; imgEl.style.opacity = '1'; }, 150);
             document.getElementById('slideEmpty').classList.add('hidden');
             document.getElementById('slideCaptionBox').classList.remove('hidden');
             document.getElementById('slideDate').textContent = '📅 ' + (item.tanggal || '-');
@@ -610,27 +587,21 @@
             document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${wartaItems.length}`;
             resetSlideTimer();
         }
-
         function resetSlideTimer() {
             clearTimeout(slideTimer);
             const bar = document.getElementById('slideProgress');
             bar.style.transition = 'none';
             bar.style.width = '0%';
             if (wartaItems.length <= 1) return;
-            setTimeout(() => {
-                bar.style.transition = `width ${SLIDE_DURATION}ms linear`;
-                bar.style.width = '100%';
-            }, 50);
+            setTimeout(() => { bar.style.transition = `width ${SLIDE_DURATION}ms linear`; bar.style.width = '100%'; }, 50);
             slideTimer = setTimeout(() => showSlide(currentSlide + 1), SLIDE_DURATION);
         }
-
         window.nextSlide = () => showSlide(currentSlide + 1);
         window.prevSlide = () => showSlide(currentSlide - 1);
 
         onValue(ref(db, 'kegiatan_resmi'), (snapshot) => {
             const data = snapshot.val();
             const fullContainer = document.getElementById('wartaFullContainer');
-
             if (!data) {
                 wartaItems = [];
                 document.getElementById('slideEmpty').innerHTML = `<p class="text-lg font-bold">Belum ada warta kegiatan resmi.</p>`;
@@ -642,14 +613,9 @@
                 fullContainer.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Belum ada warta kegiatan resmi.</div>`;
                 return;
             }
-
-            wartaItems = Object.entries(data)
-                .map(([id, val]) => ({ id, ...val }))
-                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
+            wartaItems = Object.entries(data).map(([id, val]) => ({ id, ...val })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
             document.getElementById('btnPrev').classList.toggle('hidden', wartaItems.length <= 1);
             document.getElementById('btnNext').classList.toggle('hidden', wartaItems.length <= 1);
-
             fullContainer.innerHTML = wartaItems.map(item => `
                 <article class="asad-card rounded-2xl overflow-hidden flex flex-col">
                     <img src="${item.fotoUrl}" alt="Foto Kegiatan" class="w-full h-60 object-cover border-b-2 border-[#0B4D26]">
@@ -665,25 +631,22 @@
                     </div>
                 </article>
             `).join('');
-
             showSlide(0);
         });
 
+        // LOGIN INTERNAL
         document.getElementById('secretLogo').addEventListener('dblclick', (e) => {
             e.stopPropagation();
-            if (auth.currentUser) {
-                window.showPage('internal');
-            } else {
+            if (auth.currentUser) window.showPage('internal');
+            else {
                 document.getElementById('loginModal').classList.remove('hidden');
                 document.getElementById('loginPassword').focus();
             }
         });
-
         window.closeLoginModal = () => {
             document.getElementById('loginModal').classList.add('hidden');
             document.getElementById('loginError').classList.add('hidden');
         };
-
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const pass = document.getElementById('loginPassword').value;
@@ -703,16 +666,12 @@
                 btn.textContent = "Masuk";
             }
         });
-
-        window.logoutInternal = async () => {
-            await signOut(auth);
-            window.showPage('home');
-        };
+        window.logoutInternal = async () => { await signOut(auth); window.showPage('home'); };
 
         onAuthStateChanged(auth, (user) => {
             document.getElementById('btnNavInternal').classList.toggle('hidden', !user);
             document.getElementById('btnLogout').classList.toggle('hidden', !user);
-            if (user) loadInternalData();
+            if (user) { loadInternalData(); loadGabunganData(); }
         });
 
         function formatBulanLabel(ym) {
@@ -725,7 +684,8 @@
         function populateBulanFilter() {
             const sel = document.getElementById('filterBulan');
             const currentVal = sel.value;
-            const uniqueMonths = [...new Set(internalDataList.map(i => i.bulan).filter(Boolean))].sort().reverse();
+            const allMonths = [...internalDataList.map(i => i.bulan), ...gabunganDataList.map(g => g.bulan)].filter(Boolean);
+            const uniqueMonths = [...new Set(allMonths)].sort().reverse();
             sel.innerHTML = `<option value="ALL">Semua Bulan</option>` +
                 uniqueMonths.map(ym => `<option value="${ym}">${formatBulanLabel(ym)}</option>`).join('');
             if (uniqueMonths.includes(currentVal)) sel.value = currentVal;
@@ -738,70 +698,86 @@
                     ? Object.entries(data).map(([id, val]) => ({ id, ...val })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
                     : [];
                 populateBulanFilter();
-                window.renderInternal();
+                window.refreshInternalView();
             });
         }
+
+        function loadGabunganData() {
+            onValue(ref(db, 'kegiatan_gabungan'), (snapshot) => {
+                const data = snapshot.val();
+                gabunganDataList = data
+                    ? Object.entries(data).map(([id, val]) => ({ id, ...val })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                    : [];
+                populateBulanFilter();
+                window.refreshInternalView();
+            });
+        }
+
+        window.switchInternalTab = (tab) => {
+            activeInternalTab = tab;
+            const isKel = tab === 'kelompok';
+            document.getElementById('tabInternalKelompok').className = isKel
+                ? "py-3 rounded-xl font-extrabold text-sm border-2 border-[#0B4D26] bg-[#0B4D26] text-white shadow transition"
+                : "py-3 rounded-xl font-extrabold text-sm border-2 border-gray-300 bg-gray-100 text-gray-600 transition";
+            document.getElementById('tabInternalGabungan').className = !isKel
+                ? "py-3 rounded-xl font-extrabold text-sm border-2 border-yellow-500 bg-yellow-400 text-[#063017] shadow transition"
+                : "py-3 rounded-xl font-extrabold text-sm border-2 border-gray-300 bg-gray-100 text-gray-600 transition";
+            document.getElementById('filterDesa').classList.toggle('hidden', !isKel);
+            document.getElementById('internalKelompokContainer').classList.toggle('hidden', !isKel);
+            document.getElementById('internalGabunganContainer').classList.toggle('hidden', isKel);
+            window.refreshInternalView();
+        };
+
+        window.refreshInternalView = () => {
+            if (activeInternalTab === 'kelompok') window.renderInternalKelompok();
+            else window.renderInternalGabungan();
+        };
 
         function renderFotoGrid(item) {
             const fotos = Array.isArray(item.fotoUrls) && item.fotoUrls.length > 0
                 ? item.fotoUrls
                 : (item.fotoUrl ? [item.fotoUrl] : []);
-
             if (fotos.length <= 1) {
-                return `<img src="${fotos[0] || ''}" alt="Foto Internal" class="w-full h-52 object-cover border-b-2 border-[#0B4D26]">`;
+                return `<img src="${fotos[0] || ''}" alt="Foto" class="w-full h-56 object-cover border-b-2 border-[#0B4D26]">`;
             }
             if (fotos.length === 2) {
-                return `
-                    <div class="grid grid-cols-2 gap-0.5 bg-[#0B4D26] border-b-2 border-[#0B4D26]">
-                        <img src="${fotos[0]}" alt="Foto 1" class="w-full h-52 object-cover">
-                        <img src="${fotos[1]}" alt="Foto 2" class="w-full h-52 object-cover">
-                    </div>`;
-            }
-            return `
-                <div class="grid grid-cols-2 gap-0.5 bg-[#0B4D26] border-b-2 border-[#0B4D26]">
-                    <img src="${fotos[0]}" alt="Foto 1" class="col-span-2 w-full h-36 object-cover">
-                    <img src="${fotos[1]}" alt="Foto 2" class="w-full h-24 object-cover">
-                    <img src="${fotos[2]}" alt="Foto 3" class="w-full h-24 object-cover">
+                return `<div class="grid grid-cols-2 gap-1 bg-[#0B4D26] border-b-2 border-[#0B4D26]">
+                    <img src="${fotos[0]}" alt="Foto 1" class="w-full h-60 object-cover">
+                    <img src="${fotos[1]}" alt="Foto 2" class="w-full h-60 object-cover">
                 </div>`;
+            }
+            return `<div class="grid grid-cols-3 gap-1 bg-[#0B4D26] border-b-2 border-[#0B4D26]">
+                <img src="${fotos[0]}" alt="Foto 1" class="w-full h-56 object-cover">
+                <img src="${fotos[1]}" alt="Foto 2" class="w-full h-56 object-cover">
+                <img src="${fotos[2]}" alt="Foto 3" class="w-full h-56 object-cover">
+            </div>`;
         }
 
-        window.renderInternal = () => {
+        window.renderInternalKelompok = () => {
             const filterDesa = document.getElementById('filterDesa').value;
             const filterBulan = document.getElementById('filterBulan').value;
-            const filterJenis = document.getElementById('filterJenis').value;
-
             const filtered = internalDataList.filter(i => {
                 const okDesa = filterDesa === 'ALL' || i.desa === filterDesa;
                 const okBulan = filterBulan === 'ALL' || i.bulan === filterBulan;
-                const itemJenis = i.jenis || 'Kelompok';
-                const okJenis = filterJenis === 'ALL' || itemJenis === filterJenis;
-                return okDesa && okBulan && okJenis;
+                return okDesa && okBulan;
             });
-
             let sumL = 0, sumP = 0;
             filtered.forEach(i => { sumL += parseInt(i.laki || 0); sumP += parseInt(i.perempuan || 0); });
             document.getElementById('statLaki').textContent = sumL;
             document.getElementById('statPerempuan').textContent = sumP;
             document.getElementById('statTotal').textContent = sumL + sumP;
 
-            const container = document.getElementById('internalContainer');
+            const container = document.getElementById('internalKelompokContainer');
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">Belum ada data kegiatan internal untuk filter ini.</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">Belum ada laporan latihan rutin kelompok untuk filter ini.</div>`;
                 return;
             }
-            container.innerHTML = filtered.map(item => {
-                const itemJenis = item.jenis || 'Kelompok';
-                const isGab = itemJenis === 'Gabungan';
-                const badgeJenis = isGab
-                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-400 text-[#063017]">🟡 Gabungan</span>`
-                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-green-600 text-white">🟢 Kelompok</span>`;
-                return `
+            container.innerHTML = filtered.map(item => `
                 <article class="asad-card rounded-2xl overflow-hidden flex flex-col">
                     ${renderFotoGrid(item)}
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex flex-wrap gap-1.5 mb-2">
-                                ${badgeJenis}
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0B4D26] text-white">${item.desa}</span>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-[#0B4D26] border border-[#0B4D26]">${item.kelompok}</span>
                             </div>
@@ -825,50 +801,114 @@
                             </div>
                         </div>
                     </div>
+                </article>`).join('');
+        };
+
+        window.renderInternalGabungan = () => {
+            const filterBulan = document.getElementById('filterBulan').value;
+            const filtered = gabunganDataList.filter(g => filterBulan === 'ALL' || g.bulan === filterBulan);
+
+            let sumL = 0, sumP = 0;
+            filtered.forEach(g => { sumL += parseInt(g.totalLaki || 0); sumP += parseInt(g.totalPerempuan || 0); });
+            document.getElementById('statLaki').textContent = sumL;
+            document.getElementById('statPerempuan').textContent = sumP;
+            document.getElementById('statTotal').textContent = sumL + sumP;
+
+            const container = document.getElementById('internalGabunganContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-gray-500 bg-white rounded-2xl asad-card">Belum ada laporan latihan gabungan untuk bulan ini.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const absensi = item.absensi || {};
+                const desaTables = Object.entries(masterKelompok).map(([desa, kelList]) => {
+                    const rows = kelList.map(kel => {
+                        const row = (absensi[desa] && absensi[desa][kel]) ? absensi[desa][kel] : { laki: 0, perempuan: 0 };
+                        const l = parseInt(row.laki || 0);
+                        const p = parseInt(row.perempuan || 0);
+                        return `<tr class="border-b border-gray-100">
+                            <td class="py-1 px-2 text-left text-[11px] font-medium text-gray-700">${kel}</td>
+                            <td class="py-1 px-1 text-center text-[11px] font-bold text-[#0B4D26]">${l}</td>
+                            <td class="py-1 px-1 text-center text-[11px] font-bold text-[#0B4D26]">${p}</td>
+                            <td class="py-1 px-1 text-center text-[11px] font-extrabold text-[#063017]">${l + p}</td>
+                        </tr>`;
+                    }).join('');
+                    return `<div class="border border-[#0B4D26]/40 rounded-xl overflow-hidden bg-white">
+                        <div class="bg-[#0B4D26] text-yellow-300 text-xs font-extrabold px-2.5 py-1.5">${desa}</div>
+                        <table class="w-full">
+                            <thead class="bg-green-50 text-[10px] text-gray-600">
+                                <tr><th class="text-left px-2 py-1">Kelompok</th><th class="px-1 py-1">L</th><th class="px-1 py-1">P</th><th class="px-1 py-1">Jml</th></tr>
+                            </thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>`;
+                }).join('');
+
+                return `
+                <article class="asad-card rounded-2xl overflow-hidden bg-white">
+                    ${renderFotoGrid(item)}
+                    <div class="p-4">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-yellow-400 text-[#063017]">🟡 Latihan Gabungan</span>
+                                <span class="text-xs text-[#0B4D26] font-bold ml-2">${formatBulanLabel(item.bulan)}</span>
+                                <p class="text-sm text-gray-800 font-semibold mt-1.5">${item.keterangan}</p>
+                                <div class="text-xs text-gray-500 mt-0.5">📅 ${item.tanggal || '-'}</div>
+                            </div>
+                            <button onclick="openDeleteModal('kegiatan_gabungan', '${item.id}')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-300 transition">
+                                🔒 Hapus
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                            ${desaTables}
+                        </div>
+                    </div>
                 </article>`;
             }).join('');
         };
 
-        // POP-UP STATISTIK
+        // POP-UP STATISTIK & PERSENTASE
         window.openStatModal = () => {
             activeStatDesa = 'ALL';
-            activeStatJenis = 'ALL';
-            updateStatJenisButtons();
+            activeStatSource = activeInternalTab;
+            updateStatSourceButtons();
             renderStatModal();
             document.getElementById('statModal').classList.remove('hidden');
         };
         window.closeStatModal = () => document.getElementById('statModal').classList.add('hidden');
         window.setStatDesa = (desa) => { activeStatDesa = desa; renderStatModal(); };
-        window.setStatJenis = (jenis) => {
-            activeStatJenis = jenis;
-            updateStatJenisButtons();
-            renderStatModal();
-        };
+        window.setStatSource = (src) => { activeStatSource = src; updateStatSourceButtons(); renderStatModal(); };
 
-        function updateStatJenisButtons() {
-            ['ALL', 'Kelompok', 'Gabungan'].forEach(j => {
-                const btn = document.getElementById('statBtnJenis' + j);
-                btn.className = activeStatJenis === j
-                    ? "px-3 py-1 rounded-lg text-xs font-bold bg-yellow-400 text-[#063017]"
-                    : "px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40";
-            });
+        function updateStatSourceButtons() {
+            document.getElementById('statBtnSrcKelompok').className = activeStatSource === 'kelompok'
+                ? "px-3 py-1 rounded-lg text-xs font-bold bg-yellow-400 text-[#063017]"
+                : "px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40";
+            document.getElementById('statBtnSrcGabungan').className = activeStatSource === 'gabungan'
+                ? "px-3 py-1 rounded-lg text-xs font-bold bg-yellow-400 text-[#063017]"
+                : "px-3 py-1 rounded-lg text-xs font-bold bg-[#0B4D26] text-white border border-yellow-400/40";
         }
 
         function renderStatModal() {
             const filterBulan = document.getElementById('filterBulan').value;
             const bulanText = filterBulan === 'ALL' ? 'Semua Bulan' : formatBulanLabel(filterBulan);
-            document.getElementById('statSubtitle').textContent = `Filter: ${bulanText} • Jenis: ${activeStatJenis === 'ALL' ? 'Semua Kegiatan' : activeStatJenis}`;
+            document.getElementById('statSubtitle').textContent = `Sumber: ${activeStatSource === 'kelompok' ? 'Rutin Kelompok' : 'Latihan Gabungan'} • Filter: ${bulanText}`;
 
             const stats = [];
             Object.entries(masterKelompok).forEach(([desa, kelompokList]) => {
                 kelompokList.forEach(kel => {
-                    const entries = internalDataList.filter(i => {
-                        const okBulan = filterBulan === 'ALL' || i.bulan === filterBulan;
-                        const itemJenis = i.jenis || 'Kelompok';
-                        const okJenis = activeStatJenis === 'ALL' || itemJenis === activeStatJenis;
-                        return i.desa === desa && i.kelompok === kel && okBulan && okJenis;
-                    });
-                    const total = entries.reduce((sum, i) => sum + parseInt(i.laki || 0) + parseInt(i.perempuan || 0), 0);
+                    let total = 0;
+                    if (activeStatSource === 'kelompok') {
+                        const entries = internalDataList.filter(i => i.desa === desa && i.kelompok === kel && (filterBulan === 'ALL' || i.bulan === filterBulan));
+                        total = entries.reduce((sum, i) => sum + parseInt(i.laki || 0) + parseInt(i.perempuan || 0), 0);
+                    } else {
+                        const entries = gabunganDataList.filter(g => filterBulan === 'ALL' || g.bulan === filterBulan);
+                        total = entries.reduce((sum, g) => {
+                            const row = (g.absensi && g.absensi[desa] && g.absensi[desa][kel]) ? g.absensi[desa][kel] : { laki: 0, perempuan: 0 };
+                            return sum + parseInt(row.laki || 0) + parseInt(row.perempuan || 0);
+                        }, 0);
+                    }
                     stats.push({ desa, kelompok: kel, total });
                 });
             });
