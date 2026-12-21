@@ -462,7 +462,7 @@
         </div>
     </div>
 
-    <script type="module">
+<script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -485,13 +485,14 @@
         const DELETE_PASSWORD = "hapus2027";
         const SLIDE_DURATION = 15000;
 
+        // DISINKRONKAN DENGAN NAMA KELOMPOK DI WEB INPUT
         const masterKelompok = {
-            "Desa Merak": ["Kelompok Merak 1", "Kelompok Merak 2", "Kelompok Merak 3", "Kelompok Merak 4", "Kelompok Merak 5"],
-            "Desa Cilegon": ["Kelompok Cilegon 1", "Kelompok Cilegon 2", "Kelompok Cilegon 3", "Kelompok Cilegon 4", "Kelompok Cilegon 5"],
-            "Desa Ketileng": ["Kelompok Ketileng 1", "Kelompok Ketileng 2", "Kelompok Ketileng 3", "Kelompok Ketileng 4", "Kelompok Ketileng 5"],
-            "Kramat 1": ["Kelompok Kramat 1-A", "Kelompok Kramat 1-B", "Kelompok Kramat 1-C", "Kelompok Kramat 1-D", "Kelompok Kramat 1-E"],
-            "Kramat 2": ["Kelompok Kramat 2-A", "Kelompok Kramat 2-B", "Kelompok Kramat 2-C", "Kelompok Kramat 2-D", "Kelompok Kramat 2-E"],
-            "Kramat 3": ["Kelompok Kramat 3-A", "Kelompok Kramat 3-B", "Kelompok Kramat 3-C", "Kelompok Kramat 3-D", "Kelompok Kramat 3-E"]
+            "Desa Merak": ["Kelompok Merak Baru", "Kelompok Merak Kapling", "Kelompok Babakan Turi", "Kelompok Gerem", "Kelompok Tegal Wangi"],
+            "Desa Cilegon": ["Kelompok Cilegon Selatan 1", "Kelompok Cilegon Selatan 2", "Kelompok Cilegon Kota", "Kelompok Krenceng", "Kelompok Cilegon Barat", "Kelompok Warnasari"],
+            "Desa Ketileng": ["Kelompok Ketileng 1", "Kelompok Ketileng 2", "Kelompok Ketileng 3", "Kelompok Ketileng 4", "Kelompok Panggung Rawi", "Pegantungan"],
+            "Kramat 1": ["Kelompok PCI 1", "Kelompok PCI 2", "Kelompok Serdang"],
+            "Kramat 2": ["Kelompok Kramat Baru", "Kelompok Tanjung Harapan", "Kelompok Karomatul Auliya", "Kelompok Sankyu 1", "Kelompok Sankyu 2", "Kelompok Legok1", "Kelompok Legok 2"],
+            "Kramat 3": ["Kelompok Pegadingan 1", "Kelompok Pegadingan 2", "Kelompok JS 1", "Kelompok JS 2"]
         };
 
         let wartaItems = [];
@@ -781,6 +782,10 @@
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0B4D26] text-white">${item.desa}</span>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-[#0B4D26] border border-[#0B4D26]">${item.kelompok}</span>
                             </div>
+                            ${item.namaPelatih ? `
+                            <div class="mb-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-yellow-50 text-[#0B4D26] border border-yellow-400">
+                                🧑‍🏫 Pelatih: <span class="text-[#063017]">${item.namaPelatih}</span>
+                            </div>` : ''}
                             <p class="text-sm text-gray-800 mb-3">${item.keterangan}</p>
                         </div>
                         <div>
@@ -808,11 +813,15 @@
             const filterBulan = document.getElementById('filterBulan').value;
             const filtered = gabunganDataList.filter(g => filterBulan === 'ALL' || g.bulan === filterBulan);
 
-            let sumL = 0, sumP = 0;
-            filtered.forEach(g => { sumL += parseInt(g.totalLaki || 0); sumP += parseInt(g.totalPerempuan || 0); });
+            let sumL = 0, sumP = 0, sumDesa = 0;
+            filtered.forEach(g => {
+                sumL += parseInt(g.totalLaki || 0);
+                sumP += parseInt(g.totalPerempuan || 0);
+                sumDesa += parseInt(g.totalDesa || 0);
+            });
             document.getElementById('statLaki').textContent = sumL;
             document.getElementById('statPerempuan').textContent = sumP;
-            document.getElementById('statTotal').textContent = sumL + sumP;
+            document.getElementById('statTotal').textContent = sumL + sumP + sumDesa;
 
             const container = document.getElementById('internalGabunganContainer');
             if (filtered.length === 0) {
@@ -822,11 +831,43 @@
 
             container.innerHTML = filtered.map(item => {
                 const absensi = item.absensi || {};
+                const sabukMerahPerDesa = item.sabukMerahPerDesa || {};
+                const kordesPerDesa = item.kordesPerDesa || {};
+                const absenDesaMap = item.absenDesa || {};
+
                 const desaTables = Object.entries(masterKelompok).map(([desa, kelList]) => {
+                    // Info KORDES
+                    const kordes = kordesPerDesa[desa];
+                    let kordesHtml = '';
+                    if (kordes) {
+                        const isHadir = kordes.status === 'Hadir';
+                        const badgeCls = isHadir
+                            ? 'bg-green-100 text-green-800 border-green-400'
+                            : 'bg-red-100 text-red-800 border-red-400';
+                        kordesHtml = `<div class="bg-blue-50 border-b border-blue-200 px-2.5 py-1.5 flex items-center justify-between gap-2 text-[10px]">
+                            <span class="font-bold text-blue-900 truncate">👤 Kordes: ${kordes.nama || '-'}</span>
+                            <span class="px-1.5 py-0.5 rounded border font-extrabold shrink-0 ${badgeCls}">${isHadir ? '✓ Hadir' : '✕ Tidak'}</span>
+                        </div>`;
+                    }
+
+                    // Info Sabuk Merah
+                    const smList = Array.isArray(sabukMerahPerDesa[desa]) ? sabukMerahPerDesa[desa] : [];
+                    const smHtml = smList.length > 0
+                        ? `<div class="bg-red-50 border-b border-red-200 px-2.5 py-1.5 text-[10px] text-red-900">
+                               <span class="font-extrabold">🔴 Sabuk Merah:</span> ${smList.join(', ')}
+                           </div>`
+                        : '';
+
+                    // Hitung Absen Tingkat Desa + Kelompok
+                    const jmlAbsenDesa = parseInt(absenDesaMap[desa] || 0);
+                    let totalDesaL = 0, totalDesaP = 0;
+
                     const rows = kelList.map(kel => {
                         const row = (absensi[desa] && absensi[desa][kel]) ? absensi[desa][kel] : { laki: 0, perempuan: 0 };
                         const l = parseInt(row.laki || 0);
                         const p = parseInt(row.perempuan || 0);
+                        totalDesaL += l;
+                        totalDesaP += p;
                         return `<tr class="border-b border-gray-100">
                             <td class="py-1 px-2 text-left text-[11px] font-medium text-gray-700">${kel}</td>
                             <td class="py-1 px-1 text-center text-[11px] font-bold text-[#0B4D26]">${l}</td>
@@ -834,13 +875,37 @@
                             <td class="py-1 px-1 text-center text-[11px] font-extrabold text-[#063017]">${l + p}</td>
                         </tr>`;
                     }).join('');
-                    return `<div class="border border-[#0B4D26]/40 rounded-xl overflow-hidden bg-white">
-                        <div class="bg-[#0B4D26] text-yellow-300 text-xs font-extrabold px-2.5 py-1.5">${desa}</div>
+
+                    const grandDesa = totalDesaL + totalDesaP + jmlAbsenDesa;
+
+                    return `<div class="border border-[#0B4D26]/40 rounded-xl overflow-hidden bg-white flex flex-col">
+                        <div class="bg-[#0B4D26] text-yellow-300 text-xs font-extrabold px-2.5 py-1.5 flex justify-between items-center">
+                            <span>${desa}</span>
+                            <span class="text-[10px] text-white bg-white/20 px-1.5 py-0.5 rounded">${grandDesa} hadir</span>
+                        </div>
+                        ${kordesHtml}
+                        ${smHtml}
                         <table class="w-full">
                             <thead class="bg-green-50 text-[10px] text-gray-600">
                                 <tr><th class="text-left px-2 py-1">Kelompok</th><th class="px-1 py-1">L</th><th class="px-1 py-1">P</th><th class="px-1 py-1">Jml</th></tr>
                             </thead>
-                            <tbody>${rows}</tbody>
+                            <tbody>
+                                ${jmlAbsenDesa > 0 ? `<tr class="bg-yellow-50 border-b border-yellow-200">
+                                    <td class="py-1 px-2 text-left text-[11px] font-bold text-[#0B4D26]">🏛️ Tingkat Desa</td>
+                                    <td class="py-1 px-1 text-center text-[10px] text-gray-400">-</td>
+                                    <td class="py-1 px-1 text-center text-[10px] text-gray-400">-</td>
+                                    <td class="py-1 px-1 text-center text-[11px] font-extrabold text-[#063017]">${jmlAbsenDesa}</td>
+                                </tr>` : ''}
+                                ${rows}
+                            </tbody>
+                            <tfoot class="bg-green-100 text-[11px] font-extrabold text-[#063017] border-t border-[#0B4D26]/30">
+                                <tr>
+                                    <td class="py-1 px-2 text-left">Total ${desa}</td>
+                                    <td class="py-1 px-1 text-center">${totalDesaL}</td>
+                                    <td class="py-1 px-1 text-center">${totalDesaP}</td>
+                                    <td class="py-1 px-1 text-center text-[#0B4D26]">${grandDesa}</td>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>`;
                 }).join('');
