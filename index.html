@@ -52,7 +52,7 @@
 <body class="p-4 pb-12">
 
     <div class="max-w-md mx-auto">
-    <!-- HEADER HP (KLIK 2X LOGO UNTUK BUKA INPUT LATIHAN GABUNGAN) -->
+        <!-- HEADER HP (KLIK 2X LOGO UNTUK BUKA INPUT LATIHAN GABUNGAN) -->
         <header class="text-center text-white mb-5 pt-2">
             <img src="logo_asad.png" alt="Logo PERSINAS ASAD" id="logoInputSecret"
                  class="w-20 h-20 mx-auto object-contain drop-shadow-lg mb-2 cursor-pointer select-none active:scale-95 transition">
@@ -106,6 +106,13 @@
                         <span id="labelKelompok">👥 Pilih Desa Dulu</span>
                         <span class="text-yellow-300 text-xs">UBAH ▾</span>
                     </button>
+                </div>
+
+                <!-- NAMA PELATIH -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Nama Pelatih</label>
+                    <input type="text" id="inPelatih" required placeholder="Masukkan nama pelatih..."
+                           class="w-full border-2 border-[#0B4D26] rounded-xl px-3 py-2.5 text-sm font-semibold text-gray-800 bg-white">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 bg-green-50 p-3 rounded-xl border border-[#0B4D26]">
@@ -218,28 +225,32 @@
                               class="w-full border-2 border-[#0B4D26] rounded-xl px-3 py-2 text-sm"></textarea>
                 </div>
 
-                <!-- ABSENSI SEMUA DESA & KELOMPOK (MODEL BUKA-TUTUP / AKORDEON) -->
+                <!-- ABSENSI SEMUA DESA & KELOMPOK (KORDES + ABSEN DESA + SABUK MERAH PER DESA) -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <label class="text-xs font-extrabold text-[#0B4D26]">📋 Absensi Semua Kelompok (L / P)</label>
+                        <label class="text-xs font-extrabold text-[#0B4D26]">📋 Absensi, Kordes &amp; Sabuk Merah per Desa</label>
                         <span class="text-[10px] text-gray-500">Sentuh nama desa</span>
                     </div>
                     <div id="gabAbsenContainer" class="space-y-2"></div>
                 </div>
 
                 <!-- RINGKASAN TOTAL KESELURUHAN -->
-                <div class="grid grid-cols-3 gap-2 text-center bg-[#063017] text-white p-3 rounded-xl border-2 border-yellow-400">
+                <div class="grid grid-cols-4 gap-1.5 text-center bg-[#063017] text-white p-3 rounded-xl border-2 border-yellow-400">
                     <div>
                         <div class="text-[10px] text-green-200">Total L</div>
-                        <div id="gabTotalL" class="text-lg font-bold">0</div>
+                        <div id="gabTotalL" class="text-base font-bold">0</div>
                     </div>
                     <div>
                         <div class="text-[10px] text-green-200">Total P</div>
-                        <div id="gabTotalP" class="text-lg font-bold">0</div>
+                        <div id="gabTotalP" class="text-base font-bold">0</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] text-blue-200">Tk. Desa</div>
+                        <div id="gabTotalDesa" class="text-base font-bold text-blue-300">0</div>
                     </div>
                     <div>
                         <div class="text-[10px] text-yellow-300">Grand Total</div>
-                        <div id="gabTotalAll" class="text-lg font-black text-yellow-300">0</div>
+                        <div id="gabTotalAll" class="text-base font-black text-yellow-300">0</div>
                     </div>
                 </div>
 
@@ -279,7 +290,7 @@
         </div>
     </div>
 
-   <script>
+    <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
@@ -287,7 +298,7 @@
                     .catch((err) => console.log('SW gagal:', err));
             });
         }
-    </script> 
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -311,17 +322,17 @@
         document.getElementById('inBulan').value = defaultBulan;
         document.getElementById('gabBulan').value = defaultBulan;
 
-        // DATA 6 DESA & 5 KELOMPOK PER DESA (NAMA SEMENTARA)
+        // DATA 6 DESA & KELOMPOK
         const dataKelompok = {
-            "Desa Merak": ["Kelompok Merak 1", "Kelompok Merak 2", "Kelompok Merak 3", "Kelompok Merak 4", "Kelompok Merak 5"],
-            "Desa Cilegon": ["Kelompok Cilegon 1", "Kelompok Cilegon 2", "Kelompok Cilegon 3", "Kelompok Cilegon 4", "Kelompok Cilegon 5"],
-            "Desa Ketileng": ["Kelompok Ketileng 1", "Kelompok Ketileng 2", "Kelompok Ketileng 3", "Kelompok Ketileng 4", "Kelompok Ketileng 5"],
-            "Kramat 1": ["Kelompok Kramat 1-A", "Kelompok Kramat 1-B", "Kelompok Kramat 1-C", "Kelompok Kramat 1-D", "Kelompok Kramat 1-E"],
-            "Kramat 2": ["Kelompok Kramat 2-A", "Kelompok Kramat 2-B", "Kelompok Kramat 2-C", "Kelompok Kramat 2-D", "Kelompok Kramat 2-E"],
-            "Kramat 3": ["Kelompok Kramat 3-A", "Kelompok Kramat 3-B", "Kelompok Kramat 3-C", "Kelompok Kramat 3-D", "Kelompok Kramat 3-E"]
+            "Desa Merak": ["Kelompok Merak Baru", "Kelompok Merak Kapling", "Kelompok Babakan Turi", "Kelompok Gerem", "Kelompok Tegal Wangi"],
+            "Desa Cilegon": ["Kelompok Cilegon Selatan 1", "Kelompok Cilegon Selatan 2", "Kelompok Cilegon Kota", "Kelompok Krenceng", "Kelompok Cilegon Barat", "Kelompok Warnasari"],
+            "Desa Ketileng": ["Kelompok Ketileng 1", "Kelompok Ketileng 2", "Kelompok Ketileng 3", "Kelompok Ketileng 4", "Kelompok Panggung Rawi", "Pegantungan"],
+            "Kramat 1": ["Kelompok PCI 1", "Kelompok PCI 2", "Kelompok Serdang"],
+            "Kramat 2": ["Kelompok Kramat Baru", "Kelompok Tanjung Harapan", "Kelompok Karomatul Auliya", "Kelompok Sankyu 1", "Kelompok Sankyu 2", "Kelompok Legok1", "Kelompok Legok 2"],
+            "Kramat 3": ["Kelompok Pegadingan 1", "Kelompok Pegadingan 2", "Kelompok JS 1", "Kelompok JS 2"]
         };
 
-        // Render Akordeon Absensi Gabungan untuk 6 Desa x 5 Kelompok
+        // Render Akordeon Absensi Gabungan + KORDES + Absen Desa + Sabuk Merah di LEVEL DESA
         const gabContainer = document.getElementById('gabAbsenContainer');
         gabContainer.innerHTML = Object.entries(dataKelompok).map(([desa, kelList], dIdx) => `
             <details class="border-2 border-[#0B4D26] rounded-xl overflow-hidden bg-white" ${dIdx === 0 ? 'open' : ''}>
@@ -329,8 +340,39 @@
                     <span>${dIdx + 1}. ${desa}</span>
                     <span class="text-yellow-300 text-[11px]" id="subTotalDesa_${dIdx}">0 hadir ▾</span>
                 </summary>
-                <div class="p-2.5 space-y-2 bg-green-50/60">
-                    ${kelList.map((kel, kIdx) => `
+                <div class="p-2.5 space-y-2.5 bg-green-50/60">
+                    <!-- KORDES (NAMA + HADIR/TIDAK HADIR) -->
+                    <div class="bg-blue-50 border border-blue-300 rounded-lg p-2 space-y-1.5">
+                        <label class="block text-[10px] font-extrabold text-blue-900">👤 KORDES ${desa}</label>
+                        <div class="flex items-center gap-1.5">
+                            <input type="text" data-desa="${desa}" placeholder="Nama Kordes (opsional)"
+                                   class="gab-kordes-nama flex-1 border border-blue-300 bg-white rounded px-2.5 py-1.5 text-xs text-gray-800 focus:outline-none focus:border-blue-600">
+                            <select data-desa="${desa}"
+                                    class="gab-kordes-status border border-blue-400 bg-white rounded px-2 py-1.5 text-[11px] font-bold text-blue-900 focus:outline-none">
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                                <option value="Hadir">Hadir</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ABSEN TINGKAT DESA (1 ANGKA SAJA) -->
+                    <div class="flex items-center justify-between gap-2 bg-yellow-50 p-2 rounded-lg border border-yellow-400">
+                        <span class="text-[11px] font-extrabold text-[#0B4D26]">🏛️ Absen Tingkat Desa</span>
+                        <input type="number" min="0" value="0" data-desa="${desa}" data-didx="${dIdx}"
+                               oninput="hitungTotalGabungan()"
+                               class="gab-absen-desa w-16 border-2 border-yellow-500 bg-white rounded px-1 py-1 text-center text-xs font-extrabold text-[#063017]">
+                    </div>
+
+                    <!-- INPUT SABUK MERAH PER DESA -->
+                    <div class="bg-red-50 border border-red-300 rounded-lg p-2 space-y-1">
+                        <label class="block text-[10px] font-extrabold text-red-800">🔴 Sabuk Merah ${desa} (pisahkan koma jika lebih dari 1)</label>
+                        <input type="text" data-desa="${desa}"
+                               placeholder="Contoh: Budi, Ahmad, Hendra"
+                               class="gab-sabuk-merah-desa w-full border border-red-300 bg-white rounded px-2.5 py-1.5 text-xs text-gray-800 focus:outline-none focus:border-red-600">
+                    </div>
+
+                    <!-- DAFTAR KELOMPOK (L / P) -->
+                    ${kelList.map((kel) => `
                         <div class="flex items-center justify-between gap-2 bg-white p-2 rounded-lg border border-green-200">
                             <span class="text-[11px] font-bold text-gray-800 flex-1 truncate">${kel}</span>
                             <div class="flex items-center gap-1.5">
@@ -350,8 +392,9 @@
         `).join('');
 
         window.hitungTotalGabungan = () => {
-            let totalL = 0, totalP = 0;
+            let totalL = 0, totalP = 0, totalDesa = 0;
             const perDesa = {};
+
             document.querySelectorAll('.gab-input').forEach(inp => {
                 const val = parseInt(inp.value || 0);
                 const dIdx = inp.dataset.didx;
@@ -359,13 +402,22 @@
                 if (inp.dataset.gender === 'L') totalL += val;
                 else totalP += val;
             });
+
+            document.querySelectorAll('.gab-absen-desa').forEach(inp => {
+                const val = parseInt(inp.value || 0);
+                const dIdx = inp.dataset.didx;
+                perDesa[dIdx] = (perDesa[dIdx] || 0) + val;
+                totalDesa += val;
+            });
+
             Object.entries(perDesa).forEach(([dIdx, sum]) => {
                 const el = document.getElementById('subTotalDesa_' + dIdx);
                 if (el) el.textContent = `${sum} hadir ▾`;
             });
             document.getElementById('gabTotalL').textContent = totalL;
             document.getElementById('gabTotalP').textContent = totalP;
-            document.getElementById('gabTotalAll').textContent = totalL + totalP;
+            document.getElementById('gabTotalDesa').textContent = totalDesa;
+            document.getElementById('gabTotalAll').textContent = totalL + totalP + totalDesa;
         };
 
         // KLIK 2 KALI LOGO -> BUKA FORM LATIHAN GABUNGAN
@@ -492,7 +544,10 @@
             e.preventDefault();
             const desa = document.getElementById('inDesa').value;
             const kelompok = document.getElementById('inKelompok').value;
+            const namaPelatih = document.getElementById('inPelatih').value.trim();
+
             if (!desa || !kelompok) return showStatus("⚠️ Silakan pilih Desa dan Kelompok dahulu!", true);
+            if (!namaPelatih) return showStatus("⚠️ Silakan isi Nama Pelatih dahulu!", true);
 
             const file = document.getElementById('inFotoInternal').files[0];
             if (!file) return;
@@ -506,6 +561,7 @@
                 await push(dbRef(db, 'kegiatan_internal'), {
                     desa,
                     kelompok,
+                    namaPelatih,
                     jenis: 'Kelompok',
                     bulan: document.getElementById('inBulan').value,
                     laki: parseInt(document.getElementById('inLaki').value || 0),
@@ -562,7 +618,7 @@
             }
         });
 
-        // SUBMIT 3: LATIHAN GABUNGAN (3 FOTO + ABSENSI 30 KELOMPOK)
+        // SUBMIT 3: LATIHAN GABUNGAN (3 FOTO + KORDES + ABSEN DESA + SABUK MERAH + ABSENSI KELOMPOK)
         document.getElementById('formGabungan').addEventListener('submit', async (e) => {
             e.preventDefault();
             const file1 = document.getElementById('gabFoto1').files[0];
@@ -578,6 +634,40 @@
                 const file3 = document.getElementById('gabFoto3').files[0];
                 if (file2) fotoUrls.push(await compressImage(file2));
                 if (file3) fotoUrls.push(await compressImage(file3));
+
+                // Kumpulkan data KORDES per Desa
+                const kordesPerDesa = {};
+                document.querySelectorAll('.gab-kordes-status').forEach(sel => {
+                    const desa = sel.dataset.desa;
+                    const namaInp = document.querySelector(`.gab-kordes-nama[data-desa="${desa}"]`);
+                    kordesPerDesa[desa] = {
+                        nama: namaInp ? namaInp.value.trim() : '',
+                        status: sel.value
+                    };
+                });
+
+                // Kumpulkan data Absen Tingkat Desa
+                const absenDesa = {};
+                let totalDesa = 0;
+                document.querySelectorAll('.gab-absen-desa').forEach(inp => {
+                    const desa = inp.dataset.desa;
+                    const val = parseInt(inp.value || 0);
+                    absenDesa[desa] = val;
+                    totalDesa += val;
+                });
+
+                // Kumpulkan data Sabuk Merah per Desa
+                const sabukMerahPerDesa = {};
+                document.querySelectorAll('.gab-sabuk-merah-desa').forEach(inp => {
+                    const desa = inp.dataset.desa;
+                    const names = inp.value
+                        .split(',')
+                        .map(n => n.trim())
+                        .filter(n => n.length > 0);
+                    if (names.length > 0) {
+                        sabukMerahPerDesa[desa] = names;
+                    }
+                });
 
                 // Kumpulkan data absensi semua kelompok
                 const absensiMap = {};
@@ -599,15 +689,21 @@
                     }
                 });
 
+                const totalSemua = totalL + totalP + totalDesa;
+
                 await push(dbRef(db, 'kegiatan_gabungan'), {
                     bulan: document.getElementById('gabBulan').value,
                     keterangan: document.getElementById('gabKet').value,
                     fotoUrl: fotoUrls[0],
                     fotoUrls,
+                    kordesPerDesa,
+                    absenDesa,
+                    sabukMerahPerDesa,
                     absensi: absensiMap,
                     totalLaki: totalL,
                     totalPerempuan: totalP,
-                    totalSemua: totalL + totalP,
+                    totalDesa,
+                    totalSemua,
                     tanggal: formatTanggal(),
                     timestamp: Date.now()
                 });
@@ -616,7 +712,7 @@
                 document.getElementById('gabBulan').value = defaultBulan;
                 ['prevGab1', 'prevGab2', 'prevGab3'].forEach(id => document.getElementById(id).classList.add('hidden'));
                 window.hitungTotalGabungan();
-                showStatus(`✅ Laporan Latihan Gabungan berhasil disimpan (${totalL + totalP} hadir, ${fotoUrls.length} foto)!`);
+                showStatus(`✅ Laporan Latihan Gabungan berhasil disimpan (${totalSemua} hadir, ${fotoUrls.length} foto)!`);
             } catch (err) {
                 showStatus("❌ Gagal menyimpan: " + err.message, true);
             } finally {
